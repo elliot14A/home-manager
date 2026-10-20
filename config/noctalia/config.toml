@@ -1,0 +1,55 @@
+# Noctalia 5 configuration
+
+[theme]
+mode = "dark"
+source = "builtin"
+builtin = "Rosé Pine"
+
+[wallpaper]
+enabled = true
+fill_mode = "crop"
+directory = "/home/kiwi/Pictures/Wallpapers"
+transition = ["fade", "wipe", "disc", "stripes", "zoom", "honeycomb"]
+transition_duration = 1500
+edge_smoothness = 0.05
+transition_on_startup = false
+
+[wallpaper.default]
+path = "/home/kiwi/Pictures/Wallpapers/wallhaven_6dvxww.jpg"
+
+[shell]
+corner_radius_scale = 1.0
+font_family = "sans-serif"
+time_format = "{:%H:%M}"
+date_format = "%A, %x"
+telemetry_enabled = false
+clipboard_enabled = true
+
+[shell.panel]
+transparency_mode = "soft"
+borders = true
+shadow = true
+launcher_placement = "floating"
+launcher_position = "center"
+
+[shell.launcher]
+track_usage = true
+sort_by_usage = true
+pinned = ["com.anthropic.Claude"]
+
+[bar.main]
+position = "top"
+thickness = 34
+background_opacity = 0.93
+radius = 12
+margin_ends = 10
+margin_edge = 4
+padding = 10
+widget_spacing = 8
+font_scale = 1.1
+shadow = true
+reserve_space = true
+
+start = ["launcher", "workspaces"]
+center = ["clock"]
+end = ["media", "tray", "notifications", "clipboard", "volume", "brightness", "battery", "control-center", "session"]

@@ -17,5 +17,15 @@
       recursive = true;
       force = true;
     };
+    "noctalia/config.toml" = {
+      source = ../config/noctalia/config.toml;
+      force = true;
+    };
+  };
+
+  home.file."Pictures/Wallpapers" = {
+    source = ../config/wallpapers;
+    recursive = true;
+    force = true;
   };
 }
