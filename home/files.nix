@@ -21,6 +21,10 @@
       source = ../config/noctalia/config.toml;
       force = true;
     };
+    "fuzzel/fuzzel.ini" = {
+      source = ../config/fuzzel/fuzzel.ini;
+      force = true;
+    };
   };
 
   home.file."Pictures/Wallpapers" = {
