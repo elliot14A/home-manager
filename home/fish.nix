@@ -36,8 +36,6 @@
       z = "zellij";
       zj = "zellij";
       za = "z attach";
-      znew = "z -s";
-      zai = "zellij --layout ai";
 
       lg = "lazygit";
 
@@ -61,6 +59,14 @@
     ];
 
     functions = {
+      znew = ''
+        if test (count $argv) -gt 0
+            zellij -s $argv[1] --layout dev
+        else
+            zellij --layout dev
+        end
+      '';
+
       fish_user_key_bindings = ''
         fish_vi_key_bindings
         bind -M default v edit_command_buffer

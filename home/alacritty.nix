@@ -1,6 +1,7 @@
 {
   programs.alacritty = {
     enable = true;
+    package = null;
     settings = {
       general = {
         live_config_reload = true;
