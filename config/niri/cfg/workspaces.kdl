@@ -1,0 +1,23 @@
+// Static / persistent workspaces.
+//
+// Niri normally uses *dynamic* workspaces: empty ones collapse, so a workspace's
+// index shifts around. Named workspaces, by contrast, always exist (even when
+// empty) and appear at the top of the monitor in declaration order.
+//
+// Declaring 1..9 here pins them to fixed indices 1-9, which is what makes
+// workspace 9 reliably the scratchpad even when 1-8 are empty. Any extra
+// (dynamic) workspaces appear below index 9.
+//
+// Existing `Mod+1..9` binds use a numeric reference, which is an *index*, so they
+// keep targeting these slots unchanged. The scratchpad binds (see keybinds.kdl)
+// reference it by the name "9" so they never break.
+
+workspace "1"
+workspace "2"
+workspace "3"
+workspace "4"
+workspace "5"
+workspace "6"
+workspace "7"
+workspace "8"
+workspace "9"

@@ -124,6 +124,13 @@ binds {
     Mod+F                               { expand-column-to-available-width; }
     Mod+W                               { toggle-column-tabbed-display; }
 
+    // --- Scratchpad (workspace 9) ---
+    // Hide the focused window without closing it: stash it on workspace 9.
+    // focus=false keeps your view where it is (true "minimize" feel).
+    Mod+M                               hotkey-overlay-title="Hide window to scratchpad (ws 9)" { move-window-to-workspace "9" focus=false; }
+    // Peek the scratchpad; press again to jump back (workspace-auto-back-and-forth).
+    Mod+Shift+M                         hotkey-overlay-title="Toggle scratchpad (ws 9)" { focus-workspace "9"; }
+
     // --- Screenshots ---
     Ctrl+Shift+1                        hotkey-overlay-title="Screenshot (copy)" { screenshot; }
     Ctrl+Shift+2                        hotkey-overlay-title="Screenshot screen (copy)" { screenshot-screen; }

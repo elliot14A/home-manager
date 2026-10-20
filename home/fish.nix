@@ -19,6 +19,7 @@
       fish_add_path $HOME/.cargo/bin
       fish_add_path $HOME/.pulumi/bin
       fish_add_path $HOME/.ghcup/bin
+      fish_add_path "$HOME/.cache/.bun/bin"
 
       if type -q starship
           starship init fish | source
@@ -49,7 +50,7 @@
       kiwi-kube = "kubectl --kubeconfig=$HOME/.pulumi/k3s/config";
       kiwi-k9s = "KUBECONFIG=$HOME/.pulumi/k3s/config k9s";
 
-      windsurf = "~/Downloads/Windsurf/bin/windsurf";
+      cleanclip = "cliphist wipe && wl-copy --clear && wl-copy --primary --clear";
 
       hms = "home-manager switch --flake .#kiwi -b backup";
     };
@@ -69,6 +70,14 @@
       fish_user_key_bindings = ''
         fish_vi_key_bindings
         bind -M default v edit_command_buffer
+      '';
+
+      agenix = ''
+        if test -n "$DEPLOYER_IDENTITY"
+            command agenix -i "$DEPLOYER_IDENTITY" $argv
+        else
+            command agenix $argv
+        end
       '';
     };
   };

@@ -1,6 +1,7 @@
 { pkgs, ... }:
 {
   home.packages = with pkgs; [
+    wlsunset # blue light filter backend; Noctalia's NightLight launches `wlsunset` from PATH
     opencode
     wget
     git

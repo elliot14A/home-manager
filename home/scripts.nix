@@ -7,7 +7,7 @@
 
       umask 077
 
-      wl-paste --watch --type image/png --foreground -- sh -c '
+      wl-paste --type image/png --watch sh -c '
         ts=$(date +%Y%m%d-%H%M%S)
         file="/tmp/clipboard-''${ts}.png"
         cat > "$file"

@@ -42,22 +42,22 @@
   programs.ssh = {
     enable = true;
     enableDefaultConfig = false;
-    matchBlocks = {
+    settings = {
       "*" = {
-        serverAliveInterval = 60;
-        serverAliveCountMax = 3;
+        ServerAliveInterval = 60;
+        ServerAliveCountMax = 3;
       };
       "github.com" = {
-        hostname = "github.com";
-        user = "git";
-        identityFile = "~/.ssh/github_ed25519";
-        identitiesOnly = true;
+        HostName = "github.com";
+        User = "git";
+        IdentityFile = "~/.ssh/github_ed25519";
+        IdentitiesOnly = true;
       };
       "gaur-stag" = {
-        hostname = "178.104.228.8";
-        user = "root";
-        identityFile = "~/.ssh/gaur-deployments/gaur_hetzner_ed25519";
-        identitiesOnly = true;
+        HostName = "178.104.228.8";
+        User = "root";
+        IdentityFile = "~/.ssh/gaur-deployments/gaur_hetzner_ed25519";
+        IdentitiesOnly = true;
       };
     };
   };

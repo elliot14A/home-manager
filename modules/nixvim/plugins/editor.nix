@@ -61,6 +61,8 @@
           "markdown"
           "markdown_inline"
           "nix"
+          "ocaml"
+          "ocaml_interface"
           "python"
           "query"
           "regex"
@@ -118,6 +120,10 @@
     };
 
     harpoon = {
+      enable = true;
+    };
+
+    dbee = {
       enable = true;
     };
 

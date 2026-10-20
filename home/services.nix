@@ -1,5 +1,26 @@
 { pkgs, ... }:
 {
+  systemd.user.services.noctalia = {
+    Unit = {
+      Description = "Noctalia shell (quickshell)";
+      After = [ "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];
+    };
+    Service = {
+      # quickshell is the system (pacman) package; noctalia-shell config lives in /etc/xdg
+      ExecStart = "/usr/bin/qs -c noctalia-shell";
+      Restart = "on-failure";
+      RestartSec = 2;
+    };
+    Install = {
+      WantedBy = [ "graphical-session.target" ];
+    };
+  };
+
+  # Blue light filter is handled by Noctalia's built-in NightLight (Settings → Display →
+  # Night Light, or the bar widget). A standalone wlsunset service cannot coexist with it:
+  # Noctalia runs `pkill -x wlsunset` on every shell startup to own the gamma backend.
+
   systemd.user.services.cliphist-text = {
     Unit = {
       Description = "Cliphist: watch text clipboard";
