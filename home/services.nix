@@ -2,13 +2,12 @@
 {
   systemd.user.services.noctalia = {
     Unit = {
-      Description = "Noctalia shell (quickshell)";
+      Description = "Noctalia desktop shell";
       After = [ "graphical-session.target" ];
       PartOf = [ "graphical-session.target" ];
     };
     Service = {
-      # quickshell is the system (pacman) package; noctalia-shell config lives in /etc/xdg
-      ExecStart = "/usr/bin/qs -c noctalia-shell";
+      ExecStart = "/usr/bin/noctalia";
       Restart = "on-failure";
       RestartSec = 2;
     };
