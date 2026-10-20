@@ -47,6 +47,10 @@
             ./home/files.nix
             ./home/scripts.nix
             ./home/services.nix
+            ./home/alacritty.nix
+            ./home/fuzzel.nix
+            ./home/noctalia.nix
+            ./home/starship.nix
           ];
         };
       };
