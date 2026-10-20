@@ -51,6 +51,7 @@
             ./home/fuzzel.nix
             ./home/noctalia.nix
             ./home/starship.nix
+            ./home/cli.nix
           ];
         };
       };

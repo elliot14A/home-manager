@@ -20,16 +20,6 @@
       fish_add_path $HOME/.pulumi/bin
       fish_add_path $HOME/.ghcup/bin
       fish_add_path "$HOME/.cache/.bun/bin"
-
-      if type -q starship
-          starship init fish | source
-      end
-
-      if type -q fzf
-          set -gx FZF_DEFAULT_COMMAND 'fd --type f --hidden --follow --exclude .git'
-          set -gx FZF_CTRL_T_COMMAND "$FZF_DEFAULT_COMMAND"
-          set -gx FZF_ALT_C_COMMAND 'fd --type d --hidden --follow --exclude .git'
-      end
     '';
 
     shellAliases = {
@@ -44,8 +34,12 @@
       vim = "nvim";
 
       z = "zellij";
+      zj = "zellij";
       za = "z attach";
       znew = "z -s";
+      zai = "zellij --layout ai";
+
+      lg = "lazygit";
 
       kiwi-kube = "kubectl --kubeconfig=$HOME/.pulumi/k3s/config";
       kiwi-k9s = "KUBECONFIG=$HOME/.pulumi/k3s/config k9s";
