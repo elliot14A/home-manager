@@ -66,7 +66,7 @@
             return 1
         end
 
-        zellij -s "$argv[1]" --layout dev
+        env -u ZELLIJ -u ZELLIJ_SESSION_NAME zellij -s "$argv[1]" -n dev
       '';
 
       fish_user_key_bindings = ''
