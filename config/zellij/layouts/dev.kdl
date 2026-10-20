@@ -11,15 +11,15 @@ layout {
     }
 
     tab name="nvim" focus=true {
-        pane
+        pane command="nvim"
     }
 
     tab name="agent" {
-        pane
+        pane command="agy"
     }
 
     tab name="git" {
-        pane
+        pane command="lazygit"
     }
 
     tab name="ref" {
