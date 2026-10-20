@@ -7,7 +7,6 @@
     curl
     tree
     eza
-    fastfetch
     lazyssh
     nixfmt
     ffmpeg

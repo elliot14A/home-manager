@@ -4,7 +4,6 @@
   xdg.configFile = {
     "eza/theme.yml".source = ../config/eza/eza.main.yml;
     "btop/themes/rose-pine.theme".source = ../config/btop/rose-pine.theme;
-    "fastfetch/config.jsonc".source = ../config/fastfetch/main.fastfetch;
     "opencode/opencode.json".source = ../config/opencode/opencode.json;
     "zellij" = {
       source = ../config/zellij;
