@@ -19,7 +19,7 @@ path = "/home/kiwi/Pictures/Wallpapers/wallhaven_6dvxww.jpg"
 
 [shell]
 corner_radius_scale = 1.0
-font_family = "sans-serif"
+font_family = "JetBrains Mono"
 time_format = "{:%H:%M}"
 date_format = "%A, %x"
 telemetry_enabled = false
@@ -38,7 +38,9 @@ sort_by_usage = true
 pinned = ["com.anthropic.Claude"]
 
 [bar.main]
-position = "top"
+enabled = false
+position = "bottom"
+font_family = "JetBrains Mono"
 thickness = 34
 background_opacity = 0.93
 radius = 12
@@ -53,3 +55,7 @@ reserve_space = true
 start = ["launcher", "workspaces"]
 center = ["clock"]
 end = ["media", "tray", "notifications", "clipboard", "volume", "brightness", "battery", "control-center", "session"]
+
+[bar.main.monitor.laptop]
+match = "eDP-1"
+enabled = true
