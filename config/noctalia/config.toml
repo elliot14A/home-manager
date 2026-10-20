@@ -1,4 +1,4 @@
-# Noctalia 5 configuration
+# Noctalia 5 configuration (migrated from settings.json)
 
 [theme]
 mode = "dark"
@@ -44,18 +44,26 @@ font_family = "JetBrains Mono"
 thickness = 34
 background_opacity = 0.93
 radius = 12
-margin_ends = 10
+margin_ends = 4
 margin_edge = 4
-padding = 10
-widget_spacing = 8
-font_scale = 1.1
+padding = 4
+widget_spacing = 10
+font_scale = 1.21
 shadow = true
 reserve_space = true
+capsule = true
 
-start = ["launcher", "workspaces"]
-center = ["clock"]
-end = ["media", "tray", "notifications", "clipboard", "volume", "brightness", "battery", "control-center", "session"]
+start = ["clock", "sysmon", "media"]
+center = []
+end = ["tray", "notifications", "battery", "volume", "brightness", "control-center"]
 
 [bar.main.monitor.laptop]
 match = "eDP-1"
 enabled = true
+
+[widget.clock]
+format = "{:%H:%M %a, %b %d}"
+
+[widget.control-center]
+custom_image = "/usr/share/icons/cachyos.svg"
+custom_image_colorize = false
