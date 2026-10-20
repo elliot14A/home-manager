@@ -60,11 +60,13 @@
 
     functions = {
       znew = ''
-        if test (count $argv) -gt 0
-            zellij -s $argv[1] --layout dev
-        else
-            zellij --layout dev
+        if test (count $argv) -eq 0
+            echo "Error: session name required"
+            echo "Usage: znew <session-name>"
+            return 1
         end
+
+        zellij -s "$argv[1]" --layout dev
       '';
 
       fish_user_key_bindings = ''
