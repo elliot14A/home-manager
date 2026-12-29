@@ -1,5 +1,7 @@
 { pkgs, ... }:
-
+let
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+in
 {
   programs.zoxide = {
     enable = true;
@@ -71,7 +73,7 @@
     settings = {
       "$schema" = "https://github.com/fastfetch-cli/fastfetch/raw/dev/doc/json_schema.json";
       logo = {
-        source = "cachyos";
+        source = if isLinux then "cachyos" else "macos";
       };
       display = {
         separator = " : ";
@@ -126,7 +128,11 @@
           type = "command";
           key = "  󱦟 OS Age ";
           keyColor = "31";
-          text = "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days";
+          text =
+            if isLinux then
+              "birth_install=$(stat -c %W /); current=$(date +%s); time_progression=$((current - birth_install)); days_difference=$((time_progression / 86400)); echo $days_difference days"
+            else
+              "birth_install=$(/usr/bin/stat -f %B /); if [ \"$birth_install\" -gt 0 ]; then current=$(date +%s); echo $(((current - birth_install) / 86400)) days; else echo unknown; fi";
         }
         {
           type = "uptime";

@@ -1,6 +1,6 @@
-{ pkgs, ... }:
+{ pkgs, lib, ... }:
 {
-  fonts.fontconfig = {
+  fonts.fontconfig = lib.mkIf pkgs.stdenv.hostPlatform.isLinux {
     enable = true;
     defaultFonts = {
       sansSerif = [

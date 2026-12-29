@@ -27,34 +27,63 @@
   outputs =
     { nixpkgs, home-manager, ... }@inputs:
     let
-      system = "x86_64-linux";
-      pkgs = import nixpkgs { inherit system; };
-    in
-    {
-      homeConfigurations = {
-        kiwi = home-manager.lib.homeManagerConfiguration {
+      mkHome =
+        {
+          system,
+          username,
+          homeDirectory,
+          configName,
+        }:
+        let
+          pkgs = import nixpkgs { inherit system; };
+          isLinux = pkgs.stdenv.hostPlatform.isLinux;
+        in
+        home-manager.lib.homeManagerConfiguration {
           inherit pkgs;
-          extraSpecialArgs = { inherit inputs; };
+          extraSpecialArgs = { inherit inputs configName; };
           modules = [
+            {
+              home = {
+                inherit username homeDirectory;
+              };
+            }
             inputs.agenix.homeManagerModules.default
             ./home/secrets.nix
             ./home/common.nix
             ./home/bash.nix
             ./home/fish.nix
             ./home/zellij.nix
-            ./home/flatpak.nix
             ./home/nixvim.nix
             ./home/fonts.nix
             ./home/packages.nix
             ./home/files.nix
-            ./home/scripts.nix
-            ./home/services.nix
             ./home/alacritty.nix
-            ./home/fuzzel.nix
-            ./home/noctalia.nix
+            ./home/kitty.nix
             ./home/starship.nix
             ./home/cli.nix
+          ]
+          ++ nixpkgs.lib.optionals isLinux [
+            ./home/flatpak.nix
+            ./home/scripts.nix
+            ./home/services.nix
+            ./home/fuzzel.nix
+            ./home/noctalia.nix
           ];
+        };
+    in
+    {
+      homeConfigurations = {
+        kiwi = mkHome {
+          system = "x86_64-linux";
+          username = "kiwi";
+          homeDirectory = "/home/kiwi";
+          configName = "kiwi";
+        };
+        kiwi-mac = mkHome {
+          system = "aarch64-darwin";
+          username = "your-mac-username";
+          homeDirectory = "/Users/your-mac-username";
+          configName = "kiwi-mac";
         };
       };
     };

@@ -1,3 +1,7 @@
+{ pkgs, ... }:
+let
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+in
 {
   programs.alacritty = {
     enable = true;
@@ -8,12 +12,13 @@
       };
 
       window = {
-        decorations = "None";
+        decorations = if isLinux then "None" else "Buttonless";
         padding = {
           x = 8;
           y = 8;
         };
-      };
+      }
+      // (if isLinux then { } else { option_as_alt = "Both"; });
 
       font = {
         size = 13.0;
@@ -33,23 +38,38 @@
         hide_when_typing = true;
       };
 
-      keyboard.bindings = [
-        {
-          key = "C";
-          mods = "Control|Shift";
-          action = "Copy";
-        }
-        {
-          key = "V";
-          mods = "Control|Shift";
-          action = "Paste";
-        }
-        {
-          key = "Insert";
-          mods = "Shift";
-          action = "Paste";
-        }
-      ];
+      keyboard.bindings =
+        if isLinux then
+          [
+            {
+              key = "C";
+              mods = "Control|Shift";
+              action = "Copy";
+            }
+            {
+              key = "V";
+              mods = "Control|Shift";
+              action = "Paste";
+            }
+            {
+              key = "Insert";
+              mods = "Shift";
+              action = "Paste";
+            }
+          ]
+        else
+          [
+            {
+              key = "C";
+              mods = "Super";
+              action = "Copy";
+            }
+            {
+              key = "V";
+              mods = "Super";
+              action = "Paste";
+            }
+          ];
 
       colors = {
         draw_bold_text_with_bright_colors = true;

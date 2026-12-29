@@ -1,17 +1,23 @@
 {
   pkgs,
+  lib,
   inputs,
   ...
 }:
 
+let
+  isLinux = pkgs.stdenv.hostPlatform.isLinux;
+in
 {
   home = {
-    username = "kiwi";
-    homeDirectory = "/home/kiwi";
     stateVersion = "25.11";
+    sessionVariables = {
+      EZA_CONFIG_DIR = "$HOME/.config/eza";
+      EZA_ICONS_AUTO = "1";
+    };
   };
 
-  xdg.mimeApps = {
+  xdg.mimeApps = lib.mkIf isLinux {
     enable = true;
     defaultApplications = {
       "text/html" = [ "app.zen_browser.zen.desktop" ];
@@ -25,7 +31,15 @@
 
   programs.home-manager.enable = true;
 
-  dconf.enable = true;
+  dconf = lib.mkIf isLinux {
+    enable = true;
+    settings = {
+      "org/virt-manager/virt-manager/connections" = {
+        autoconnect = [ "qemu:///system" ];
+        uris = [ "qemu:///system" ];
+      };
+    };
+  };
 
   programs.git = {
     enable = true;
@@ -46,6 +60,11 @@
       "*" = {
         ServerAliveInterval = 60;
         ServerAliveCountMax = 3;
+      }
+      // lib.optionalAttrs (!isLinux) {
+        AddKeysToAgent = "yes";
+        UseKeychain = "yes";
+        IgnoreUnknown = "UseKeychain";
       };
       "github.com" = {
         HostName = "github.com";
@@ -68,13 +87,6 @@
       color_theme = "rose-pine";
       theme_background = true;
       truecolor = true;
-    };
-  };
-
-  dconf.settings = {
-    "org/virt-manager/virt-manager/connections" = {
-      autoconnect = [ "qemu:///system" ];
-      uris = [ "qemu:///system" ];
     };
   };
 }
