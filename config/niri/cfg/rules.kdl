@@ -15,3 +15,10 @@
         match namespace="^noctalia-wallpaper*"
         place-within-backdrop true
     }
+
+    window-rule {
+        match app-id="at.yrlf.wl_mirror"
+        open-on-output "HDMI-A-1"
+        open-fullscreen true
+        open-focused false
+    }

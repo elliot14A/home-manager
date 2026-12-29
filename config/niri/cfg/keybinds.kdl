@@ -71,6 +71,7 @@ binds {
     Mod+Shift+CTRL+J                    { move-column-to-monitor-down; }
 
     Mod+Shift+X                         hotkey-overlay-title="Swap active windows between monitors" { spawn-sh "bash ~/.config/niri/scripts/swap-active-windows-between-monitors.sh"; }
+    Mod+P                               hotkey-overlay-title="Toggle mirror eDP-1 to HDMI-A-1" { spawn-sh "bash ~/.config/niri/scripts/toggle-mirror.sh"; }
 
     // --- Workspace Switching ---
     Mod+WheelScrollDown                 cooldown-ms=150 { focus-workspace-down; }

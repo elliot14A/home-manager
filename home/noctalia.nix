@@ -52,7 +52,7 @@
 
       bar = {
         main = {
-          enabled = false;
+          enabled = true;
           position = "bottom";
           font_family = "JetBrains Mono";
           thickness = 34;
@@ -80,12 +80,6 @@
             "brightness"
             "control-center"
           ];
-          monitor = {
-            laptop = {
-              match = "eDP-1";
-              enabled = true;
-            };
-          };
         };
       };
 
@@ -96,6 +90,9 @@
         control-center = {
           custom_image = "/usr/share/icons/cachyos.svg";
           custom_image_colorize = false;
+        };
+        tray = {
+          drawer = true;
         };
       };
     };

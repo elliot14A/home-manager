@@ -8,8 +8,12 @@
       nixfmt
       rustfmt
       ruff
-      black
       ocamlformat
+      gotools
+      gofumpt
+      golangci-lint
+      delve
+      python3Packages.debugpy
     ];
 
     diagnostic = {
@@ -62,6 +66,15 @@
           };
           gopls = {
             enable = true;
+            settings = {
+              gopls = {
+                gofumpt = true;
+                staticcheck = true;
+                analyses = {
+                  ST1000 = false;
+                };
+              };
+            };
           };
           ts_ls = {
             enable = true;
@@ -101,7 +114,28 @@
               "templ"
             ];
           };
-          pyright.enable = true;
+          basedpyright = {
+            enable = true;
+            settings = {
+              basedpyright = {
+                analysis = {
+                  typeCheckingMode = "standard";
+                  autoImportCompletions = true;
+                  inlayHints = {
+                    variableTypes = true;
+                    functionReturnTypes = true;
+                    callArgumentNames = true;
+                  };
+                };
+              };
+            };
+          };
+          ruff = {
+            enable = true;
+            onAttach.function = ''
+              client.server_capabilities.hoverProvider = false
+            '';
+          };
           taplo.enable = true;
           # Merlin (inside ocaml-lsp) refuses to read .cmt/.cmi artifacts built by a
           # different compiler version, so a globally pinned server breaks whenever a
@@ -160,8 +194,15 @@
               json = js;
               html = [ "prettier" ];
               css = [ "prettier" ];
-              python = [ "black" ];
+              python = [
+                "ruff_organize_imports"
+                "ruff_format"
+              ];
               rust = [ "rustfmt" ];
+              go = [
+                "goimports"
+                "gofumpt"
+              ];
               ocaml = [ "ocamlformat" ];
             };
           # ocamlformat errors out unless the project has an .ocamlformat file,
@@ -177,7 +218,28 @@
       lint = {
         enable = true;
         lintersByFt = {
-          python = [ "ruff" ];
+          go = [ "golangcilint" ];
+        };
+      };
+
+      venv-selector = {
+        enable = true;
+        settings.options = {
+          notify_user_on_venv_activation = true;
+        };
+      };
+
+      dap.enable = true;
+      dap-ui.enable = true;
+      dap-python = {
+        enable = true;
+      };
+
+      neotest = {
+        enable = true;
+        adapters.python = {
+          enable = true;
+          settings.runner = "pytest";
         };
       };
 

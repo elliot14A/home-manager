@@ -20,6 +20,15 @@
       fish_add_path $HOME/.pulumi/bin
       fish_add_path $HOME/.ghcup/bin
       fish_add_path "$HOME/.cache/.bun/bin"
+
+      if type -q rocky
+        rocky completion fish | source
+      end
+
+      if test -f "$XDG_RUNTIME_DIR/agenix/portkey_api_key"
+        set -gx PORTKEY_API_KEY (cat "$XDG_RUNTIME_DIR/agenix/portkey_api_key" | string trim)
+        set -gx ANTHROPIC_API_KEY $PORTKEY_API_KEY
+      end
     '';
 
     shellAliases = {

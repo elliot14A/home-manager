@@ -3,4 +3,5 @@ let
 in
 {
   "secrets/github_ed25519.age".publicKeys = [ kiwi ];
+  "secrets/portkey_api_key.age".publicKeys = [ kiwi ];
 }

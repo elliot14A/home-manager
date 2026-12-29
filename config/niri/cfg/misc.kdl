@@ -23,3 +23,8 @@
     hotkey-overlay {
        skip-at-startup
     }
+
+    switch-events {
+        lid-close { spawn "noctalia" "msg" "bar-show" "main" "DP-1"; }
+        lid-open { spawn "noctalia" "msg" "bar-hide" "main" "DP-1"; }
+    }

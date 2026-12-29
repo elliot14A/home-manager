@@ -36,6 +36,8 @@
           inherit pkgs;
           extraSpecialArgs = { inherit inputs; };
           modules = [
+            inputs.agenix.homeManagerModules.default
+            ./home/secrets.nix
             ./home/common.nix
             ./home/bash.nix
             ./home/fish.nix

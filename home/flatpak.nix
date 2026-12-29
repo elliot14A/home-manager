@@ -22,6 +22,7 @@
       "flathub:app/org.videolan.VLC//stable"
       "flathub:app/org.localsend.localsend_app//stable"
       "flathub:app/com.valvesoftware.Steam//stable"
+      "flathub:app/org.mozilla.Thunderbird//stable"
     ];
   };
 }
